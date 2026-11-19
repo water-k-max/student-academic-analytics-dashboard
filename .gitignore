@@ -1,0 +1,20 @@
+# Runtime data. The database holds student records; it never goes in the repo.
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Local tooling
+.scratch/
+node_modules/
+.vercel/
+
+# Presentation artifacts, which show student names and registration numbers on screen
+docs/presentation/shots/
+docs/presentation/*.pptx
+*.pptx
+~$*
+
+# Editors and OS
+.DS_Store
+Thumbs.db

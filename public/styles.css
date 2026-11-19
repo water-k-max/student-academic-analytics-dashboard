@@ -1,0 +1,75 @@
+/* Carried over from the single-page prototype unchanged, so the console keeps its look.
+   Additions for the wired build are grouped at the bottom. */
+:root{--bg:#f2f5f4;--panel:#fff;--ink:#14282b;--mute:#5b6e70;--line:#d5dedc;--brand:#0f5257;--brand-ink:#fff;--warn:#9a4507;--warnbg:#fdf0dc;--bad:#b42318;--badbg:#fde8e6;--ok:#12703f;--okbg:#e2f4ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1c;--panel:#152428;--ink:#e6efee;--mute:#92a8a9;--line:#27393c;--brand:#5fc2c0;--brand-ink:#06201f;--warn:#f0b35a;--warnbg:#3a2c12;--bad:#ff8f84;--badbg:#3d1b18;--ok:#6fd49b;--okbg:#14301f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1c;--panel:#152428;--ink:#e6efee;--mute:#92a8a9;--line:#27393c;--brand:#5fc2c0;--brand-ink:#06201f;--warn:#f0b35a;--warnbg:#3a2c12;--bad:#ff8f84;--badbg:#3d1b18;--ok:#6fd49b;--okbg:#14301f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0}
+h2{font-size:24px}h3{font-size:17px;margin-bottom:10px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.login{max-width:440px;margin:8vh auto;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.login h1{font-size:28px;margin-bottom:8px}.login p{color:var(--mute);margin:0 0 18px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--brand);color:var(--brand-ink);padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+aside .t{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.25;margin:0 6px 16px}
+aside button{background:none;border:0;color:inherit;text-align:left;padding:9px 10px;border-radius:6px;opacity:.85}
+aside button[aria-current=page]{background:rgba(255,255,255,.18);opacity:1;font-weight:600}
+aside .sp{flex:1}
+main{padding:24px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
+.top .sub{color:var(--mute)}
+.ctl select{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1.1}
+.lbl{color:var(--mute);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+.alert{display:flex;gap:12px;justify-content:space-between;align-items:start;padding:12px;border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:6px;margin-bottom:10px;background:var(--panel)}
+.alert.rev{border-left-color:var(--ok);opacity:.75}
+.alert p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:6px;padding:8px 14px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+form.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input,select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.msg{margin-top:10px;font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--brand)}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+svg text{fill:var(--mute);font:12px "Public Sans",sans-serif}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;align-items:center}aside .t{width:100%;margin-bottom:4px}aside .sp{display:none}main{padding:16px}}
+
+/* ---- additions for the wired build ---- */
+.err{border:1px solid var(--bad);background:var(--badbg);color:var(--bad);padding:10px 12px;border-radius:6px;margin:10px 0;font-weight:600}
+.good{border:1px solid var(--ok);background:var(--okbg);color:var(--ok);padding:10px 12px;border-radius:6px;margin:10px 0;font-weight:600}
+.stack{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who{color:var(--brand-ink);font-size:13px;opacity:.9;padding:0 10px}
+/* The muted grey is for text on a panel. On the brand-filled sidebar it drops to 1.2:1, so
+   anything inside the sidebar keeps the sidebar's own ink. */
+aside .lbl{color:inherit}
+.drop{display:grid;gap:8px;padding:14px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
+.drop input[type=file]{padding:8px;background:var(--panel)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;margin:10px 0}
+.kv>div{display:grid;gap:2px}
+ul.issue{display:grid;gap:6px;margin:8px 0;padding-left:18px;font-size:13px}
+tr.issue-row td{background:var(--badbg)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.badge{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.miss{border-color:var(--bad);color:var(--bad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--panel);padding:8px 12px;border:1px solid var(--line);z-index:10}
+.skip:focus{left:8px}
+.loading{color:var(--mute);padding:24px;text-align:center}
+.mini{width:auto;min-width:0;display:inline-block;padding:4px 8px;font-size:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+main .card+.card{margin-top:14px}

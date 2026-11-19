@@ -1,0 +1,21 @@
+{
+  "name": "student-academic-analytics-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend for the Student Academic Analytics Dashboard console: 3-tier app with a relational data tier, role-checked API, CSV upload of student names and records, and alert/audit services.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "backup": "node scripts/backup.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:unit": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
