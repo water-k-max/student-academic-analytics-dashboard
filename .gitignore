@@ -4,6 +4,9 @@ data/
 *.sqlite-shm
 *.sqlite-wal
 
+# The one exception: the register snapshot the public deployment boots from.
+!deploy/db-snapshot.sqlite
+
 # Local tooling
 .scratch/
 node_modules/

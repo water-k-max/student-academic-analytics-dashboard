@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node scripts/start.js",
     "seed": "node scripts/seed.js",
+    "snapshot": "node scripts/snapshot.js",
     "reset": "node scripts/reset.js",
     "backup": "node scripts/backup.js",
     "test": "node --test \"tests/*.test.js\"",
