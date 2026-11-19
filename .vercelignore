@@ -2,8 +2,9 @@ data/
 .scratch/
 docs/
 tests/
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
 *.pptx
 .git/
+
+# The register snapshot is the one sqlite file that must reach the function bundle.
+# The live database stays out because data/ is excluded above.
+!deploy/db-snapshot.sqlite
