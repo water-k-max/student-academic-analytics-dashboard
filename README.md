@@ -125,30 +125,6 @@ A blank score cell is **not** a zero: grade import refuses it (as does `POST
 /api/admin/grades`), because `Number('') === 0` would otherwise file a missing mark as a
 genuine F.
 
-## Documented rule decisions (Chapter 3.11)
-
-- **GPA (3.11.1)** — Σ(grade point × credit units) ÷ Σ(credit units) over *approved* grades
-  only, rounded to `gpa.round_dp` (default 2). CGPA is the credit-weighted mean across every
-  semester with approved grades — not the mean of the GPAs.
-- **The grade scale is data (FR14)** — bands live in `grade_scale_bands`. Letter and point
-  values are re-derived from the current scale on every read (screen, export, alerting), so
-  editing the scale changes what scores *mean* without rewriting any score.
-- **Attendance (3.11.2)** — percentage = attended ÷ (sessions scheduled for the student's
-  active enrolments − cancelled). A session nobody marked still counts in the denominator and
-  shows as *not recorded*. Excused sessions follow `attendance.excused_counts_as`
-  (`present`, `absent`, or `excluded` — default `excluded`, which removes them from both
-  sides). Cancelled sessions never count.
-- **Alert boundaries (3.11.4, TC10)** — minimum rules fire strictly *below* the threshold, so
-  a student exactly on 75% is not flagged; `gpa_drop` fires at-or-above, so a fall of exactly
-  0.50 is flagged. Raising a threshold takes effect immediately for the current period (the
-  rule change re-runs the check) and is audited.
-- **Alerts are never auto-resolved** — an alert stays open until a person marks it
-  `reviewed` or `dismissed`, and whoever closed it and when is stored with the alert and in
-  the audit trail. Re-running the check never duplicates an open alert for the same student,
-  rule, period and course (partial unique index), and never closes one whose condition has
-  since passed: the screen tells you the condition is no longer met.
-- **GPA-drop alerting** compares each period with the *last period that has data* — a gap
-  (no enrolment) is skipped, not treated as a fall to zero.
 
 ## Security (design 3.13)
 
@@ -168,24 +144,6 @@ genuine F.
 - The audit trail records actor, role, action, entity, summary, IP and time for grades,
   attendance, rules, scale, settings, imports, alert review, sign-ins and denials.
 
-## Known limitations (read before relying on this)
-
-- The demonstration data is fake (3.13). Replace the seed before a real deployment.
-- Demo passwords ship in the seed script; set the `SEED_*_PASSWORD` variables or rotate
-  accounts immediately after first sign-in.
-- A request to an admin path with a *method the router does not register* (e.g. `GET
-  /api/admin/grade-scale`, which only accepts PUT) answers 405 before the role check, which
-  reveals that the path exists. Data is not at risk — no such route reads anything — but the
-  route inventory is not hidden.
-- Changing a threshold does not rewrite the rule's stored description text (e.g. it may still
-  read "below 2.00" after you set 3). The live threshold shown next to it is the one in force;
-  pass `description` in the PUT to update the text.
-- `node --test tests/` (directory form) does not resolve on this Node/Windows combination —
-  `npm test` uses the glob form `tests/*.test.js`.
-- Uploads are size-capped (`MAX_UPLOAD_BYTES`) and CSV-only: a binary workbook (.xlsx/.xls) is
-  refused with 415 and a "save as CSV" instruction (zip/OLE signatures are sniffed before the
-  text parser can mangle them) rather than parsed — convert spreadsheets to CSV first.
-- A preview whose required columns do not match the file's headings returns a column report
   (`matchedColumns[].matchedHeader` / `aliases`, `unmatchedHeaders`) that the console renders
   as a table of what the import needed vs what the file had, above the per-row problems.
 - The student sign-in accounts are created by seed or upload with one shared demo password
